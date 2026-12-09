@@ -17,13 +17,14 @@ img{display:block;max-width:100%}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 .bar{background:linear-gradient(90deg,var(--blue),var(--blue2),var(--blue));color:#000;text-align:center;font-size:13px;font-weight:600;padding:8px 12px}
 header{position:sticky;top:0;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .wrap{display:flex;align-items:center;min-height:64px;gap:12px 28px}
+.cart{margin-left:auto}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1}
 .logo svg{width:34px;height:34px;flex:none}
-nav{display:flex;gap:22px;font-size:14px;color:var(--silver)}
+nav{display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--white);white-space:nowrap}
 nav a:hover{color:var(--blue2)}
 .cart{border:1px solid var(--blue);color:var(--blue2);border-radius:999px;padding:7px 14px;font-size:13px;background:none;cursor:pointer;font-family:inherit}
-@media(max-width:760px){nav{display:none}}
+@media(max-width:760px){header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:6px 12px}nav{order:3;width:100%;overflow-x:auto;gap:20px;padding:4px 0 6px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}}
 .hero{padding:72px 0 64px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(47,168,232,.28),transparent 65%)}
 .eyebrow{color:var(--blue2);letter-spacing:.2em;font-size:12px;font-weight:600}
 .hero h1{font-size:clamp(34px,7vw,64px);line-height:1.08;margin:14px auto 16px;max-width:760px}
@@ -72,6 +73,13 @@ button.ph:hover img{transform:scale(1.05)}
 .perks div{padding:20px;border:1px solid var(--line);border-radius:14px}
 .perks b{display:block;color:var(--blue2);margin-bottom:4px}
 .perks span{color:var(--silver);font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue2);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details[open]{border-color:var(--blue)}
+.faq p{margin:0;padding:0 18px 16px;color:var(--silver);font-size:14px}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:720px;margin:0 auto}
 .contact a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;transition:.2s}
 .contact a:hover{border-color:var(--blue)}
@@ -109,8 +117,8 @@ footer .links a:hover{color:var(--blue2)}
 
 <div class="bar">✦ Frete combinado pelo WhatsApp · Peças cravejadas com brilho de verdade ✦</div>
 <header><div class="wrap">
-  <a class="logo serif" href="#topo"><svg aria-hidden="true"><use href="#logo"/></svg><span>Fernande<br>Joias</span></a>
-  <nav><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#kits">Kits</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <a class="logo serif" href="#" data-home><svg aria-hidden="true"><use href="#logo"/></svg><span>Fernande<br>Joias</span></a>
+  <nav><a href="#" data-home>Início</a><a href="#categorias">Categorias</a><a href="#duvidas">Dúvidas</a><a href="#" id="n-track" target="_blank" rel="noopener">Rastrear pedido</a><a href="#" id="n-acc" target="_blank" rel="noopener">Minha conta</a></nav>
   <button class="cart" id="cart">Sacola (0)</button>
 </div></header>
 
@@ -157,12 +165,17 @@ footer .links a:hover{color:var(--blue2)}
   </div>
 </div></section>
 
-<section id="contato" class="alt"><div class="wrap">
-  <div class="head"><div class="eyebrow">FALE COM A GENTE</div><h2 class="serif">Atendimento Fernande</h2><p class="tag">Dúvidas, tamanhos, pedidos e encomendas.</p></div>
-  <div class="contact">
-    <a id="c-wa" href="#" target="_blank" rel="noopener"><small>WHATSAPP</small><strong id="c-wa-txt"></strong></a>
-    <a id="c-mail" href="#"><small>E-MAIL</small><strong id="c-mail-txt"></strong></a>
+<section id="duvidas" class="alt"><div class="wrap" style="max-width:760px">
+  <div class="head"><div class="eyebrow">DÚVIDAS FREQUENTES</div><h2 class="serif">Tire suas dúvidas</h2></div>
+  <div class="faq">
+    <details><summary>Como faço para comprar?</summary><p>Clique em “Comprar no WhatsApp” na peça que você gostou. A conversa abre com o nome da peça já preenchido e a gente combina pagamento e envio.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>Pix e cartão. Outras formas podem ser combinadas no atendimento.</p></details>
+    <details><summary>Como funciona o envio e o rastreio?</summary><p>O frete é combinado pelo WhatsApp e você recebe o código de rastreio do seu pedido. Para acompanhar, use a opção “Rastrear pedido” no menu.</p></details>
+    <details><summary>Como escolho o tamanho?</summary><p>Chame no WhatsApp informando o tamanho que você quer (comprimento da corrente, aro do anel) e a gente te ajuda a escolher.</p></details>
+    <details><summary>Posso trocar ou devolver?</summary><p>Em compras online você tem 7 dias após o recebimento para desistir da compra. Fale com a gente pelo WhatsApp para combinar troca ou devolução.</p></details>
+    <details><summary>As peças têm garantia?</summary><p>Sim, damos suporte se algo não sair como esperado. Fale com a gente pelo WhatsApp para saber como acionar.</p></details>
   </div>
+  <p class="tag" style="text-align:center;margin-top:22px">Não achou sua dúvida? Chame no <a href="#" id="faq-wa" target="_blank" rel="noopener" style="color:var(--blue2);text-decoration:underline">WhatsApp</a>.</p>
 </div></section>
 </main>
 
@@ -241,10 +254,14 @@ $("kitlist").innerHTML = KITS.map(card).join("");
 
 // contato
 var waHome = link("Olá! Vim pelo site da Fernande Joias.");
-$("wa").href = $("c-wa").href = $("f-wa").href = waHome;
-$("c-wa-txt").textContent = $("f-wa").textContent = WHATSAPP_TXT;
-$("c-mail").href = $("f-mail").href = "mailto:" + EMAIL;
-$("c-mail-txt").textContent = $("f-mail").textContent = EMAIL;
+$("wa").href = $("f-wa").href = waHome;
+$("f-wa").textContent = WHATSAPP_TXT;
+$("f-mail").href = "mailto:" + EMAIL;
+$("f-mail").textContent = EMAIL;
+$("faq-wa").href = waHome;
+$("n-track").href = link("Olá! Quero rastrear meu pedido da Fernande Joias.");
+$("n-acc").href = link("Olá! Quero consultar meus pedidos e dados da minha conta na Fernande Joias.");
+document.querySelectorAll("[data-home]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); }); });
 
 // sacola (contador simples)
 document.addEventListener("click", function(e){
