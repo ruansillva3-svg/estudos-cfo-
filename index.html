@@ -25,18 +25,32 @@ nav{display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--white);whit
 nav a:hover{color:var(--blue2)}
 .cart{border:1px solid var(--blue);color:var(--blue2);border-radius:999px;padding:7px 14px;font-size:13px;background:none;cursor:pointer;font-family:inherit}
 @media(max-width:760px){header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:6px 12px}nav{order:3;width:100%;overflow-x:auto;gap:20px;padding:4px 0 6px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}}
-.hero{padding:72px 0 64px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(47,168,232,.28),transparent 65%)}
+.hero{padding:56px 0 56px;background:radial-gradient(ellipse at 50% 0,rgba(47,168,232,.28),transparent 65%)}
 .eyebrow{color:var(--blue2);letter-spacing:.2em;font-size:12px;font-weight:600}
-.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.08;margin:14px auto 16px;max-width:760px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;margin:14px 0 16px}
 .hero h1 em{font-style:normal;color:var(--blue2)}
-.hero p{color:var(--silver);max-width:520px;margin:0 auto 28px}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero p{color:var(--silver);max-width:520px;margin:0 0 28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--blue);color:#000;font-weight:600;padding:13px 26px;border-radius:999px;border:0;font-size:15px;cursor:pointer;font-family:inherit;text-align:center}
 .btn.o{background:none;border:1px solid var(--silver);color:var(--white)}
 .btn:hover{background:var(--blue2)}
 .btn.o:hover{background:none;border-color:var(--blue2);color:var(--blue2)}
-.trust{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:34px;color:var(--silver);font-size:13px}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:34px;color:var(--silver);font-size:13px}
 .trust span::before{content:"◆ ";color:var(--blue)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.slider{position:relative;aspect-ratio:4/5;max-height:620px;width:100%;border:1px solid var(--line);border-radius:6px 80px 6px 6px;overflow:hidden;background:#050607}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;color:inherit;text-align:left;font:inherit}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{width:100%;height:100%;object-fit:cover}
+.slide .lbl{position:absolute;left:16px;right:16px;bottom:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-weight:600;font-size:14px}
+.slide .lbl b{color:var(--blue2);white-space:nowrap}
+.sn{position:absolute;top:42%;background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;z-index:2}
+.sp{left:10px}.sx{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:2}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer}
+.dots button.on{background:var(--blue);width:22px;border-radius:99px}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:28px}.slider{max-height:none}.hero{padding:36px 0}}
 section{padding:56px 0}
 .head{text-align:center;margin-bottom:30px}
 .head h2{font-size:clamp(26px,4.5vw,38px);margin:6px 0 0}
@@ -123,12 +137,20 @@ footer .links a:hover{color:var(--blue2)}
 </div></header>
 
 <main id="topo">
-<div class="hero"><div class="wrap">
-  <div class="eyebrow">SEMI JOIAS CRAVEJADAS</div>
-  <h1 class="serif">O brilho que <em>assina</em> a sua presença.</h1>
-  <p>Correntes, pulseiras, anéis e pingentes cravejados para quem quer ser notado. Escolha a sua peça.</p>
-  <div class="btns"><a class="btn" href="#produtos">Ver produtos</a><a class="btn o" href="#kits">Ver kits</a></div>
-  <div class="trust"><span>Pagamento via Pix e cartão</span><span>Envio com rastreio</span><span>Atendimento humanizado</span></div>
+<div class="hero"><div class="wrap hero-grid">
+  <div class="hero-txt">
+    <div class="eyebrow">SEMI JOIAS CRAVEJADAS</div>
+    <h1 class="serif">Seu estilo merece mais <em>brilho</em>.</h1>
+    <p>Joias cravejadas que unem personalidade, elegância e atitude. Encontre a peça que combina com você.</p>
+    <div class="btns"><a class="btn" href="#produtos">Ver produtos</a><a class="btn o" href="#kits">Ver kits</a></div>
+    <div class="trust"><span>Pagamento via Pix e cartão</span><span>Envio com rastreio</span><span>Atendimento humanizado</span></div>
+  </div>
+  <div class="slider" id="slider" aria-roledescription="carrossel" aria-label="Peças em destaque">
+    <div class="slides" id="slides"></div>
+    <button class="sn sp" id="s-prev" aria-label="Anterior">‹</button>
+    <button class="sn sx" id="s-next" aria-label="Próximo">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
 </div></div>
 
 <section id="categorias"><div class="wrap">
@@ -218,6 +240,13 @@ var KITS = [
   {n:"Kit 3 Peças – Corrente, Pulseira e Anel", c:"Kits", p:"R$ 329,90"},
   {n:"Kit 5 Peças Completo", c:"Kits", p:"R$ 459,90"}
 ];
+// Carrossel da página inicial: cada item aponta para um produto (pelo nome exato)
+// e escolhe qual foto dele mostrar (0 = primeira). Ao clicar, abre a janela do produto.
+var DESTAQUES = [
+  {p:"Corrente Hip Hop Star 13mm", f:0},
+  {p:"Corrente Hip Hop Star 13mm", f:2},
+  {p:"Corrente Hip Hop Star 13mm", f:3}
+];
 // ========================
 
 var ALL = PRODUTOS.concat(KITS), n = 0, cartBtn = document.getElementById("cart");
@@ -295,6 +324,33 @@ document.addEventListener("keydown", function(e){
 });
 var tx = 0; $("lb-img").addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; }, {passive:true});
 $("lb-img").addEventListener("touchend", function(e){ var d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) show(d < 0 ? k+1 : k-1); });
+
+// carrossel da home
+(function(){
+  var itens = DESTAQUES.map(function(d){
+    var x = ALL.filter(function(y){ return y.n === d.p; })[0];
+    return x && x.fotos && x.fotos[d.f||0] ? {x:x, src:x.fotos[d.f||0]} : null;
+  }).filter(Boolean);
+  var box = $("slider");
+  if (!itens.length){ box.style.display = "none"; return; }
+  $("slides").innerHTML = itens.map(function(it,i){
+    return '<button class="slide" data-i="'+ALL.indexOf(it.x)+'" aria-label="Ver '+esc(it.x.n)+'"><img src="'+it.src+'" alt="'+esc(it.x.n)+'"'+(i?' loading="lazy"':'')+'><span class="lbl"><span>'+esc(it.x.n)+'</span><b>'+esc(it.x.p)+'</b></span></button>';
+  }).join("");
+  $("dots").innerHTML = itens.map(function(_,i){ return '<button aria-label="Slide '+(i+1)+'" data-d="'+i+'"></button>'; }).join("");
+  var sl = box.querySelectorAll(".slide"), dt = box.querySelectorAll(".dots button"), c = 0, t;
+  function go(i){ c = (i+sl.length)%sl.length; sl.forEach(function(e,j){ e.classList.toggle("on", j===c); }); dt.forEach(function(e,j){ e.classList.toggle("on", j===c); }); }
+  function play(){ clearInterval(t); if (sl.length>1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) t = setInterval(function(){ go(c+1); }, 4500); }
+  go(0); play();
+  if (sl.length<2){ $("s-prev").style.display = $("s-next").style.display = "none"; }
+  $("s-prev").onclick = function(){ go(c-1); play(); };
+  $("s-next").onclick = function(){ go(c+1); play(); };
+  $("dots").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b){ go(+b.dataset.d); play(); } });
+  box.addEventListener("mouseenter", function(){ clearInterval(t); });
+  box.addEventListener("mouseleave", play);
+  box.addEventListener("click", function(e){ var b = e.target.closest(".slide"); if (b) openLb(ALL[+b.dataset.i]); });
+  var sx = 0; box.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  box.addEventListener("touchend", function(e){ var d = e.changedTouches[0].clientX - sx; if (Math.abs(d)>40){ go(d<0?c+1:c-1); play(); } });
+})();
 </script>
 </body>
 </html>
